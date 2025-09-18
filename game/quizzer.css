@@ -1,0 +1,954 @@
+body {
+	background-color: #7CBB7A;
+	margin: 0;
+	font-family: 'Open sans', sans-serif;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+button {
+	border: none;
+	border-radius: 6px;
+	padding: 10px 20px;
+	font-size: 20px;
+	color: #fff;
+	background-color: #ccc;
+}
+
+header .title {
+	background-color: #767D76;
+	color: #fff;
+	text-align: center;
+	padding: 15px;
+}
+
+header h1, header h2 {
+	margin: 0;
+}
+
+header div.countdown {
+	float: right;
+}
+
+header div.points {
+	float: left;
+	-webkit-transition: color 0.5s;
+    transition: color 0.5s;
+}
+
+header div.points.animate.right {
+	color: #767D76;
+}
+
+header div.points.animate.wrong {
+	color: #bf0000;
+}
+
+header div.countdown, header div.points {
+	font-weight: bold;
+	margin: 10px;
+	color: #fff;
+	padding: 0px;
+	font-size: 26px;
+}
+
+.card {
+	background-color: red;
+	width: 500px;
+	background-color: #fff;
+	margin: 100px auto 30px auto;
+	border-radius: 6px;
+	text-align: center;
+	padding: 20px;
+}
+
+div.start .card {
+	display: block;
+}
+
+div.start .card p, .question.card span.question {
+	font-size: 25px;
+}
+
+.card.question {
+	display: none;
+}
+
+.card.question.active {
+	display: block;
+}
+
+.card.question .options {
+	padding: 0;
+	list-style: none;
+	margin-top: 35px;
+}
+
+.card.question .options > li {
+	margin: 10px 80px;
+}
+
+.card.question .options > li label {
+	background-color: #7ED2CF;
+	display: block;
+	padding: 10px;
+	border-radius: 20px;
+}
+
+.card.question .options > li label:hover {
+	background-color: #8EE8E5;
+}
+
+.card.question .options > li input:checked + label {
+	background-color: #4D8E8C !important;
+	color: #fff;
+}
+
+.card.question .options > li input {
+	opacity: 0;
+	display: none;
+}
+
+.finish {
+	display: none;
+}
+
+.card.finish p {
+	font-size: 22px;
+}
+
+.card.finish .final_points {
+	font-size: 40px;
+	font-weight: bolder;
+}
+
+.play_again,
+button.start {
+	width: 200px;
+	margin: 0 auto 20px auto;
+	color: #fff;
+}
+/* From Uiverse.io by faxriddin20 */ 
+.btn {
+  height: 4em;
+  width: 12em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0px solid black;
+  cursor: pointer;
+  font-family: sans-serif;
+  font-weight: bold;
+}
+
+.wrapper {
+  height: 2em;
+  width: 8em;
+  position: relative;
+  background: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.text {
+  font-size: 17px;
+  z-index: 1;
+  color: #000;
+  padding: 4px 12px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.7);
+  transition: none 0.5s;
+}
+
+.flower {
+  display: grid;
+  grid-template-columns: 1em 1em;
+  position: absolute;
+  transition: none 0.5s;
+}
+
+.flower1 {
+  top: -12px;
+  left: -13px;
+  transform: rotate(5deg);
+}
+
+.flower2 {
+  bottom: -5px;
+  left: 8px;
+  transform: rotate(35deg);
+}
+
+.flower3 {
+  bottom: -15px;
+  transform: rotate(0deg);
+}
+
+.flower4 {
+  top: -14px;
+  transform: rotate(15deg);
+}
+
+.flower5 {
+  right: 11px;
+  top: -3px;
+  transform: rotate(25deg);
+}
+
+.flower6 {
+  right: -15px;
+  bottom: -15px;
+  transform: rotate(30deg);
+}
+
+.petal {
+  height: 1em;
+  width: 1em;
+  border-radius: 40% 70% / 7% 90%;
+  background: violet;
+  border: 0.5px solid purple;
+  z-index: 0;
+  transition: width 0.4s, height 0.4s step-start;
+}
+
+.two {
+  transform: rotate(90deg);
+}
+
+.three {
+  transform: rotate(270deg);
+}
+
+.four {
+  transform: rotate(180deg);
+}
+
+.btn:hover .petal {
+  background: violet;
+  border: 0.5px solid purple;
+}
+
+.btn:hover .flower {
+  grid-template-columns: 1.5em 1.5em;
+}
+
+.btn:hover .flower .petal {
+  width: 1.5em;
+  height: 1.5em;
+}
+
+.btn:hover .text {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.btn:hover div.flower1 {
+  animation: 15s linear 0s normal none infinite running flower1;
+}
+
+@keyframes flower1 {
+  0% {
+    transform: rotate(5deg);
+  }
+
+  100% {
+    transform: rotate(365deg);
+  }
+}
+
+.btn:hover div.flower2 {
+  animation: 13s linear 1s normal none infinite running flower2;
+}
+
+@keyframes flower2 {
+  0% {
+    transform: rotate(35deg);
+  }
+
+  100% {
+    transform: rotate(-325deg);
+  }
+}
+
+.btn:hover div.flower3 {
+  animation: 16s linear 1s normal none infinite running flower3;
+}
+
+@keyframes flower3 {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.btn:hover div.flower4 {
+  animation: 17s linear 1s normal none infinite running flower4;
+}
+
+@keyframes flower4 {
+  0% {
+    transform: rotate(15deg);
+  }
+
+  100% {
+    transform: rotate(375deg);
+  }
+}
+
+.btn:hover div.flower5 {
+  animation: 20s linear 1s normal none infinite running flower5;
+}
+
+@keyframes flower5 {
+  0% {
+    transform: rotate(25deg);
+  }
+
+  100% {
+    transform: rotate(-335deg);
+  }
+}
+
+.btn:hover div.flower6 {
+  animation: 15s linear 1s normal none infinite running flower6;
+}
+
+@keyframes flower6 {
+  0% {
+    transform: rotate(30deg);
+  }
+
+  100% {
+    transform: rotate(390deg);
+  }
+}
+/* From Uiverse.io by barisdogansutcu */ 
+button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 10px;
+  color: white;
+  text-shadow: 2px 2px rgb(116, 116, 116);
+  text-transform: uppercase;
+  cursor: pointer;
+  border: solid 2px black;
+  letter-spacing: 1px;
+  font-weight: 600;
+  font-size: 17px;
+  background-color: hsl(49deg 98% 60%);
+  border-radius: 50px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.5s ease;
+}
+
+button:active {
+  transform: scale(0.9);
+  transition: all 100ms ease;
+}
+
+button svg {
+  transition: all 0.5s ease;
+  z-index: 2;
+}
+
+.play {
+  transition: all 0.5s ease;
+  transition-delay: 300ms;
+}
+
+button:hover svg {
+  transform: scale(3) translate(50%);
+}
+
+.now {
+  position: absolute;
+  left: 0;
+  transform: translateX(-100%);
+  transition: all 0.5s ease;
+  z-index: 2;
+}
+
+button:hover .now {
+  transform: translateX(10px);
+  transition-delay: 300ms;
+}
+
+button:hover .play {
+  transform: translateX(200%);
+  transition-delay: 300ms;
+}
+/* From Uiverse.io by srinivasaiml */ 
+.main {
+  position: relative;
+  /* Scaled down from 20vmax */
+  width: 10vmax;
+  height: 10vmax;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cat {
+  position: relative;
+  /* Scaled down from 20vmax x 18vmax */
+  width: 10vmax;
+  height: 9vmax;
+}
+
+.cat::before {
+  content: "";
+  position: absolute;
+  /* Scaled down */
+  bottom: -0.5vmax;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 7.5vmax;
+  height: 1vmax;
+  background-color: #dcdcdc;
+  border-radius: 50%;
+  z-index: -10;
+  animation: shadow 8s ease-in-out infinite;
+}
+
+.cat__body {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  /* Scaled down */
+  width: 7.5vmax;
+  height: 5vmax;
+  background-color: #7d7d7d;
+  border-radius: 50% 50% 30% 30% / 60% 60% 40% 40%;
+  z-index: -1;
+  animation: body-bob 8s ease-in-out infinite;
+}
+
+.cat__paws {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  /* Scaled down */
+  width: 5.5vmax;
+  height: 1.5vmax;
+  z-index: 2;
+  animation: body-bob 8s ease-in-out infinite;
+}
+
+.cat__paw {
+  position: absolute;
+  bottom: 0;
+  /* Scaled down */
+  width: 2vmax;
+  height: 1.25vmax;
+  background-color: #9c9c9c;
+  border-radius: 50% 50% 40% 40% / 70% 70% 30% 30%;
+}
+
+.cat__paw--left {
+  left: 0;
+}
+.cat__paw--right {
+  right: 0;
+}
+
+.cat__tail {
+  position: absolute;
+  /* Scaled down */
+  bottom: 0.5vmax;
+  left: -2vmax;
+  width: 6vmax;
+  height: 1.25vmax;
+  background-color: #7d7d7d;
+  border-radius: 1vmax;
+  transform-origin: 100% 50%; /* Pivot from the base */
+  transform: rotate(30deg);
+  animation: tail-sway 8s ease-in-out infinite;
+}
+
+.cat__head {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  /* Scaled down */
+  width: 6vmax;
+  height: 5.5vmax;
+  background-color: #9c9c9c;
+  border-radius: 50%;
+  animation: head-turn 8s ease-in-out infinite;
+}
+
+.cat__ear {
+  position: absolute;
+  /* Scaled down */
+  top: -0.5vmax;
+  width: 2.5vmax;
+  height: 2.5vmax;
+  background-color: #9c9c9c;
+  z-index: -1;
+}
+
+.cat__ear::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 70%;
+  height: 70%;
+  background-color: #f5c3c3;
+}
+
+.cat__ear--left {
+  left: -0.5vmax; /* Scaled down */
+  border-radius: 5% 70% 5% 50%;
+  transform: rotate(-15deg);
+  animation: ear-twitch-left 8s ease-in-out infinite;
+}
+.cat__ear--left::before {
+  border-radius: 5% 70% 5% 50%;
+}
+
+.cat__ear--right {
+  right: -0.5vmax; /* Scaled down */
+  border-radius: 70% 5% 50% 5%;
+  transform: rotate(15deg);
+  animation: ear-twitch-right 8s ease-in-out infinite;
+}
+.cat__ear--right::before {
+  border-radius: 70% 5% 50% 5%;
+}
+
+.cat__eye {
+  position: absolute;
+  /* Scaled down */
+  top: 2vmax;
+  width: 1.25vmax;
+  height: 1.25vmax;
+  background-color: #a8e6cf;
+  border-radius: 50%;
+  animation: blink 8s linear infinite;
+}
+
+.cat__eye::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  /* Scaled down */
+  width: 0.25vmax;
+  height: 0.6vmax;
+  background-color: #2c3e50;
+  border-radius: 0.125vmax;
+}
+
+.cat__eye--left {
+  left: 1vmax; /* Scaled down */
+}
+
+.cat__eye--right {
+  right: 1vmax; /* Scaled down */
+}
+
+.cat__nose {
+  position: absolute;
+  /* Scaled down */
+  top: 3.25vmax;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0.75vmax;
+  height: 0.5vmax;
+  background-color: #f5c3c3;
+  border-radius: 20% 20% 50% 50%;
+}
+
+.cat__mouth {
+  position: absolute;
+  /* Scaled down */
+  top: 3.75vmax;
+  left: 50%;
+  width: 1.5vmax;
+  height: 0.75vmax;
+  transform: translateX(-50%);
+  animation: meow 8s ease-in-out infinite;
+}
+
+.cat__mouth::before,
+.cat__mouth::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  border-style: solid;
+  border-color: #444;
+  /* Scaled down */
+  border-width: 0 0 0.1vmax 0;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+.cat__mouth::before {
+  left: 0;
+  transform: rotate(10deg);
+}
+.cat__mouth::after {
+  right: 0;
+  transform: rotate(-10deg);
+}
+
+.cat__whiskers-l,
+.cat__whiskers-r {
+  position: absolute;
+  /* Scaled down */
+  top: 3.75vmax;
+  width: 2.5vmax;
+  height: 1.5vmax;
+}
+
+.cat__whiskers-l {
+  left: -0.25vmax; /* Scaled down */
+  transform: rotate(10deg);
+}
+
+.cat__whiskers-r {
+  right: -0.25vmax; /* Scaled down */
+  transform: rotate(-10deg);
+}
+
+.cat__whiskers-l::before,
+.cat__whiskers-l::after,
+.cat__whiskers-r::before,
+.cat__whiskers-r::after {
+  content: "";
+  position: absolute;
+  /* Scaled down */
+  height: 0.075vmax;
+  background-color: #444;
+  border-radius: 0.05vmax;
+}
+
+.cat__whiskers-l::before {
+  width: 80%;
+  top: 0;
+  left: 0;
+  transform: rotate(-10deg);
+}
+.cat__whiskers-l::after {
+  width: 100%;
+  top: 0.5vmax; /* Scaled down */
+  left: 0;
+}
+
+.cat__whiskers-r::before {
+  width: 80%;
+  top: 0;
+  right: 0;
+  transform: rotate(10deg);
+}
+.cat__whiskers-r::after {
+  width: 100%;
+  top: 0.5vmax; /* Scaled down */
+  right: 0;
+}
+
+/*==============================*/
+/*       Keyframe Animations    */
+/*==============================*/
+
+@keyframes head-turn {
+  0%,
+  100% {
+    transform: translateX(-50%) rotate(0deg);
+  }
+  20% {
+    transform: translateX(-55%) rotate(-5deg);
+  }
+  60% {
+    transform: translateX(-45%) rotate(5deg);
+  }
+  80% {
+    transform: translateX(-50%) rotate(0deg);
+  }
+}
+
+@keyframes tail-sway {
+  0%,
+  20%,
+  100% {
+    transform: rotate(30deg);
+  }
+  50% {
+    transform: rotate(0deg);
+  }
+  80% {
+    transform: rotate(-25deg);
+  }
+}
+
+@keyframes blink {
+  0%,
+  38%,
+  41%,
+  88%,
+  91%,
+  100% {
+    transform: scaleY(1);
+  }
+  40%,
+  90% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes body-bob {
+  0%,
+  100% {
+    bottom: 0;
+  }
+  50% {
+    /* Scaled down */
+    bottom: 0.25vmax;
+  }
+}
+
+@keyframes ear-twitch-left {
+  0%,
+  50%,
+  100% {
+    transform: rotate(-15deg);
+  }
+  55% {
+    transform: rotate(-25deg);
+  }
+  60% {
+    transform: rotate(-15deg);
+  }
+}
+
+@keyframes ear-twitch-right {
+  0%,
+  70%,
+  100% {
+    transform: rotate(15deg);
+  }
+  75% {
+    transform: rotate(25deg);
+  }
+  80% {
+    transform: rotate(15deg);
+  }
+}
+@keyframes meow {
+  0%,
+  50%,
+  60%,
+  100% {
+    transform: translateX(-50%) scaleY(1);
+  }
+  55% {
+    transform: translateX(-50%) scaleY(1.3);
+  }
+}
+
+@keyframes shadow {
+  0%,
+  100% {
+    /* Scaled from 15vmax */
+    width: 7.5vmax;
+    opacity: 1;
+  }
+  50% {
+    /* Scaled from 16vmax */
+    width: 8vmax;
+    opacity: 0.8;
+  }
+}
+/* From Uiverse.io by vinodjangid07 */ 
+.loader {
+  width: fit-content;
+  height: fit-content;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.truckWrapper {
+  width: 200px;
+  height: 100px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  align-items: center;
+  justify-content: flex-end;
+  overflow-x: hidden;
+}
+/* truck upper body */
+.truckBody {
+  width: 130px;
+  height: fit-content;
+  margin-bottom: 6px;
+  animation: motion 1s linear infinite;
+}
+/* truck suspension animation*/
+@keyframes motion {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+/* truck's tires */
+.truckTires {
+  width: 130px;
+  height: fit-content;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0px 10px 0px 15px;
+  position: absolute;
+  bottom: 0;
+}
+.truckTires svg {
+  width: 24px;
+}
+
+.road {
+  width: 100%;
+  height: 1.5px;
+  background-color: #282828;
+  position: relative;
+  bottom: 0;
+  align-self: flex-end;
+  border-radius: 3px;
+}
+.road::before {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 100%;
+  background-color: #282828;
+  right: -50%;
+  border-radius: 3px;
+  animation: roadAnimation 1.4s linear infinite;
+  border-left: 10px solid white;
+}
+.road::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 100%;
+  background-color: #282828;
+  right: -65%;
+  border-radius: 3px;
+  animation: roadAnimation 1.4s linear infinite;
+  border-left: 4px solid white;
+}
+
+.lampPost {
+  position: absolute;
+  bottom: 0;
+  right: -90%;
+  height: 90px;
+  animation: roadAnimation 1.4s linear infinite;
+}
+
+@keyframes roadAnimation {
+  0% {
+    transform: translateX(0px);
+  }
+  100% {
+    transform: translateX(-350px);
+  }
+}
+/* From Uiverse.io by karthik092726122003 */ 
+.styled-wrapper .button {
+  display: block;
+  position: relative;
+  width: 76px;
+  height: 76px;
+  margin: 0;
+  overflow: hidden;
+  outline: none;
+  background-color: transparent;
+  cursor: pointer;
+  border: 0;
+}
+
+.styled-wrapper .button:before {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  inset: 7px;
+  border: 3px solid black; /* Update dynamically for light/dark mode */
+  transition:
+    opacity 0.4s cubic-bezier(0.77, 0, 0.175, 1) 80ms,
+    transform 0.5s cubic-bezier(0.455, 0.03, 0.515, 0.955) 80ms;
+}
+
+.styled-wrapper .button:after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  inset: 7px;
+  border: 4px solid #599a53;
+  transform: scale(1.3);
+  transition:
+    opacity 0.4s cubic-bezier(0.165, 0.84, 0.44, 1),
+    transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  opacity: 0;
+}
+
+.styled-wrapper .button:hover:before,
+.styled-wrapper .button:focus:before {
+  opacity: 0;
+  transform: scale(0.7);
+  transition:
+    opacity 0.4s cubic-bezier(0.165, 0.84, 0.44, 1),
+    transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.styled-wrapper .button:hover:after,
+.styled-wrapper .button:focus:after {
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 0.4s cubic-bezier(0.77, 0, 0.175, 1) 80ms,
+    transform 0.5s cubic-bezier(0.455, 0.03, 0.515, 0.955) 80ms;
+}
+
+.styled-wrapper .button-box {
+  display: flex;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.styled-wrapper .button-elem {
+  display: block;
+  width: 30px;
+  height: 30px;
+  margin: 24px 18px 0 22px;
+  transform: rotate(360deg);
+  fill: #f0eeef;
+}
+
+.styled-wrapper .button:hover .button-box,
+.styled-wrapper .button:focus .button-box {
+  transition: 0.4s;
+  transform: translateX(-69px);
+}
